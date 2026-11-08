@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Markdown Viewer",
+  "version": "2.0.0",
+  "description": "Renders .md files as clean HTML pages: diagrams, math, search, editor, themes and full Arabic/RTL support.",
+  "permissions": ["storage"],
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Markdown Viewer",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" }
+  },
+  "options_page": "options.html",
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*.md", "file:///*.MD", "file:///*.markdown", "file:///*.mdown", "file:///*.mkd",
+        "http://*/*.md", "https://*/*.md", "http://*/*.markdown", "https://*/*.markdown"
+      ],
+      "js": [
+        "lib/marked.min.js", "lib/purify.min.js", "lib/highlight.min.js",
+        "lib/katex/katex.min.js", "lib/mermaid.min.js",
+        "src/settings.js", "src/emoji.js", "src/core.js", "src/app.js", "content.js"
+      ],
+      "css": ["fonts/fonts.css", "lib/katex/katex.min.css", "viewer.css"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["file:///*"],
+      "js": ["probe.js"],
+      "all_frames": true,
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/*", "lib/katex/fonts/*", "viewer.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

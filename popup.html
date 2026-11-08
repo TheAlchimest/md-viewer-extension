@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="mdv popup">
+  <header><img src="icons/icon48.png" alt=""><strong>Markdown Viewer</strong></header>
+
+  <div class="warn" id="warn" hidden>
+    <strong>File access is off.</strong> Local .md files won't render until you enable
+    “Allow access to file URLs”.
+    <div><button class="btn" id="fix">Open extension settings</button></div>
+  </div>
+
+  <div class="drop" id="drop" tabindex="0" role="button">
+    <strong>Drop a .md file here</strong>
+    <span class="muted">or click to open one</span>
+  </div>
+
+  <textarea id="paste" placeholder="…or paste Markdown here" spellcheck="false" dir="auto"></textarea>
+  <div class="row">
+    <button class="btn primary" id="render">Render</button>
+    <button class="btn" id="new">New document</button>
+  </div>
+
+  <footer>
+    <a id="settings">Settings</a>
+    <a id="sample">View sample</a>
+  </footer>
+  <script src="src/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

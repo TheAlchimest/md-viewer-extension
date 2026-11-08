@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown Viewer — Settings</title>
+  <link rel="icon" href="icons/icon48.png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="mdv options">
+  <div class="opt-wrap">
+    <h1><img src="icons/icon128.png" alt="">Settings</h1>
+    <p class="muted">Changes save automatically and apply instantly to open documents.</p>
+
+    <section class="opt-section">
+      <h2>Appearance</h2>
+      <div class="opt-row"><label for="theme">Theme</label><select id="theme"></select></div>
+      <div class="opt-row"><label for="fontFamily">Font<small>Cairo, Tajawal and IBM Plex are bundled Arabic fonts</small></label><select id="fontFamily"></select></div>
+      <div class="opt-row"><label for="fontSize">Font size</label><input type="range" id="fontSize" min="12" max="24" step="1"><output data-for="fontSize" data-unit="px"></output></div>
+      <div class="opt-row"><label for="lineHeight">Line height</label><input type="range" id="lineHeight" min="1.3" max="2.2" step="0.1"><output data-for="lineHeight"></output></div>
+      <div class="opt-row"><label for="contentWidth">Content width</label><input type="range" id="contentWidth" min="600" max="1400" step="20"><output data-for="contentWidth" data-unit="px"></output></div>
+      <div class="preview" dir="auto">
+        <p><strong>معاينة:</strong> هذا مثال لشكل النص العربي بالإعدادات الحالية.</p>
+        <p dir="auto"><strong>Preview:</strong> The quick brown fox jumps over the lazy dog.</p>
+      </div>
+    </section>
+
+    <section class="opt-section">
+      <h2>Interface</h2>
+      <div class="opt-row"><label for="showToc">Show table of contents</label><span class="switch"><input type="checkbox" id="showToc"><span></span></span></div>
+      <div class="opt-row"><label for="showReadingTime">Show word count &amp; reading time</label><span class="switch"><input type="checkbox" id="showReadingTime"><span></span></span></div>
+      <div class="opt-row"><label for="showProgress">Show reading progress bar</label><span class="switch"><input type="checkbox" id="showProgress"><span></span></span></div>
+      <div class="opt-row"><label for="collapsible">Collapsible sections<small>Click the arrow beside a heading to fold its section</small></label><span class="switch"><input type="checkbox" id="collapsible"><span></span></span></div>
+    </section>
+
+    <section class="opt-section">
+      <h2>Rendering</h2>
+      <div class="opt-row"><label for="mermaid">Mermaid diagrams<small>```mermaid code blocks become diagrams</small></label><span class="switch"><input type="checkbox" id="mermaid"><span></span></span></div>
+      <div class="opt-row"><label for="math">Math (KaTeX)<small>$inline$ and $$block$$ formulas</small></label><span class="switch"><input type="checkbox" id="math"><span></span></span></div>
+      <div class="opt-row"><label for="alerts">Alert boxes<small>&gt; [!NOTE], [!TIP], [!WARNING]…</small></label><span class="switch"><input type="checkbox" id="alerts"><span></span></span></div>
+      <div class="opt-row"><label for="emoji">Emoji shortcodes<small>:rocket: → 🚀</small></label><span class="switch"><input type="checkbox" id="emoji"><span></span></span></div>
+    </section>
+
+    <section class="opt-section">
+      <h2>Behavior</h2>
+      <div class="opt-row"><label for="persistTasks">Remember checkbox states<small>Ticked tasks are saved per file</small></label><span class="switch"><input type="checkbox" id="persistTasks"><span></span></span></div>
+      <div class="opt-row"><label for="autoReload">Auto-reload when the file changes</label><span class="switch"><input type="checkbox" id="autoReload"><span></span></span></div>
+      <div class="opt-row"><label for="reloadInterval">Check every (ms)</label><input type="number" id="reloadInterval" min="500" max="60000" step="250"></div>
+    </section>
+
+    <div class="row">
+      <button class="btn" id="reset">Reset to defaults</button>
+    </div>
+  </div>
+  <div id="saved" role="status">Saved ✓</div>
+  <script src="src/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

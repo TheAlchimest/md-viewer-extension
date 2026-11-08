@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown Viewer</title>
+  <link rel="icon" href="icons/icon48.png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="lib/katex/katex.min.css">
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="mdv">
+  <div id="mdv-start">
+    <div class="start-card">
+      <img src="icons/icon128.png" alt="" width="64" height="64">
+      <h1>Markdown Viewer</h1>
+      <p class="muted">Open a Markdown file, drop one anywhere on this page, or start writing.</p>
+      <div class="drop" id="drop">
+        <strong>Drop a .md file here</strong>
+        <span class="muted">Files opened this way can be saved back and auto-reload when changed.</span>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="open">Open file…</button>
+        <button class="btn" id="new">New document</button>
+        <button class="btn" id="sample">View sample</button>
+      </div>
+      <input type="file" id="file" accept=".md,.markdown,.mdown,.mkd,.txt,text/markdown,text/plain" hidden>
+    </div>
+  </div>
+
+  <script src="lib/marked.min.js"></script>
+  <script src="lib/purify.min.js"></script>
+  <script src="lib/highlight.min.js"></script>
+  <script src="lib/katex/katex.min.js"></script>
+  <script src="lib/mermaid.min.js"></script>
+  <script src="src/settings.js"></script>
+  <script src="src/emoji.js"></script>
+  <script src="src/core.js"></script>
+  <script src="src/app.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

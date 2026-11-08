@@ -1,0 +1,88 @@
+/* Shared styles for the start screen, popup and options page. Theme tokens come from viewer.css. */
+.muted { color: var(--muted); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 14px;
+  font: inherit; font-size: 14px; border-radius: 8px; cursor: pointer;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+}
+.btn:hover { background: var(--bg-hover); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Start screen */
+#mdv-start { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+.start-card { width: 100%; max-width: 520px; text-align: center; }
+.start-card h1 { margin: 12px 0 4px; font-size: 26px; }
+.start-card > p { margin: 0 0 24px; }
+.start-card .row { justify-content: center; margin-top: 16px; }
+.drop {
+  display: flex; flex-direction: column; gap: 6px; padding: 32px 20px; border: 2px dashed var(--border);
+  border-radius: 14px; background: var(--bg-soft); font-size: 14px;
+}
+body.dragging .drop, .drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg-soft)); }
+body.dragging #mdv-root::after {
+  content: "Drop to open"; position: fixed; inset: 12px; z-index: 70; display: flex; align-items: center; justify-content: center;
+  border: 3px dashed var(--accent); border-radius: 16px; background: color-mix(in srgb, var(--bg) 85%, transparent);
+  font-size: 22px; font-weight: 600; color: var(--accent);
+}
+
+/* Popup */
+body.popup { width: 340px; margin: 0; padding: 14px; font-size: 14px; line-height: 1.45; }
+.popup header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.popup header img { width: 28px; height: 28px; }
+.popup header strong { font-size: 15px; }
+.popup .drop { padding: 18px 12px; text-align: center; cursor: pointer; }
+.popup textarea {
+  width: 100%; height: 110px; margin: 10px 0 8px; padding: 8px 10px; resize: vertical; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--fg); font: 13px var(--mdv-mono);
+}
+.popup textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.popup .row .btn { flex: 1; }
+.popup footer { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; }
+.popup footer a { color: var(--link); text-decoration: none; cursor: pointer; }
+.popup footer a:hover { text-decoration: underline; }
+.warn {
+  margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13px;
+  border: 1px solid var(--warning); background: color-mix(in srgb, var(--warning) 10%, transparent);
+}
+.warn[hidden] { display: none; }
+.warn .btn { margin-top: 8px; min-height: 30px; font-size: 13px; }
+
+/* Options */
+body.options { margin: 0; }
+.opt-wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
+.opt-wrap h1 { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; font-size: 24px; }
+.opt-wrap h1 img { width: 36px; height: 36px; }
+.opt-wrap > p { margin: 0 0 24px; }
+.opt-section { margin-bottom: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-soft); }
+.opt-section h2 { margin: 0; padding: 12px 18px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 1px solid var(--border); }
+.opt-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; }
+.opt-row + .opt-row { border-top: 1px solid var(--border); }
+.opt-row label { flex: 1; }
+.opt-row small { display: block; color: var(--muted); font-size: 12px; }
+.opt-row select, .opt-row input[type="number"] {
+  min-width: 170px; min-height: 34px; padding: 4px 8px; font: inherit; font-size: 14px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--fg);
+}
+.opt-row input[type="range"] { width: 170px; accent-color: var(--accent); }
+.opt-row output { min-width: 52px; text-align: end; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+.switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
+.switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch span { position: absolute; inset: 0; border-radius: 999px; background: var(--border); transition: background .15s; }
+.switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::after { transform: translateX(18px); }
+.switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.preview {
+  padding: 16px 18px; font-family: var(--mdv-font); font-size: var(--mdv-size); line-height: var(--mdv-lh);
+  background: var(--bg); border-radius: 0 0 12px 12px;
+}
+.preview p { margin: 0 0 6px; }
+#saved { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#saved.show { opacity: 1; }
+@media (max-width: 560px) {
+  .opt-row { flex-wrap: wrap; }
+  .opt-row select, .opt-row input[type="number"], .opt-row input[type="range"] { min-width: 0; width: 100%; }
+}
