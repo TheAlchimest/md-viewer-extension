@@ -214,7 +214,12 @@ body.mdv * { box-sizing: border-box; }
   border-radius: 6px; background: var(--bg-soft);
 }
 .markdown-body table { border-collapse: collapse; display: block; width: max-content; max-width: 100%; overflow-x: auto; }
-.markdown-body th, .markdown-body td { padding: 7px 14px; border: 1px solid var(--border); }
+.markdown-body[dir="ltr"] table[dir="rtl"] { margin-left: auto; }
+.markdown-body[dir="rtl"] table[dir="ltr"] { margin-right: auto; }
+.markdown-body th, .markdown-body td { padding: 7px 14px; border: 1px solid var(--border); text-align: start; }
+.markdown-body th[align="center"], .markdown-body td[align="center"] { text-align: center; }
+.markdown-body th[align="right"], .markdown-body td[align="right"] { text-align: right; }
+.markdown-body th[align="left"], .markdown-body td[align="left"] { text-align: left; }
 .markdown-body th { background: var(--bg-soft); font-weight: 600; }
 .markdown-body tr:nth-child(2n) td { background: color-mix(in srgb, var(--bg-soft) 60%, transparent); }
 .mdv-emoji { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }

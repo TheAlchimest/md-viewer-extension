@@ -96,6 +96,18 @@ var MDV = window.MDV || (window.MDV = {});
     caution: '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><path d="M12 8v4"/><path d="M12 16h.01"/>'
   };
   const ALERT_LABELS = { note: "Note", tip: "Tip", important: "Important", warning: "Warning", caution: "Caution" };
+  const ALERT_LABELS_AR = { note: "ملاحظة", tip: "نصيحة", important: "مهم", warning: "تحذير", caution: "تنبيه" };
+
+  // Direction by majority: count RTL letters (Arabic, Hebrew, ...) vs other letters.
+  const RTL_RE = /[֐-ࣿיִ-﷿ﹰ-﻿]/g;
+  const LETTER_RE = /\p{L}/gu;
+  MDV.detectDir = function (text) {
+    if (!text) return null;
+    const rtl = (text.match(RTL_RE) || []).length;
+    const all = (text.match(LETTER_RE) || []).length;
+    if (!all) return null;
+    return rtl > all - rtl ? "rtl" : "ltr";
+  };
 
   function processAlerts(article) {
     article.querySelectorAll("blockquote").forEach((bq) => {
@@ -203,9 +215,25 @@ var MDV = window.MDV || (window.MDV = {});
       else used[h.id] = true;
     });
 
-    // Text direction for mixed Arabic / English content
-    article.querySelectorAll("p, li, ul, ol, h1, h2, h3, h4, h5, h6, blockquote, table, td, th, dt, dd, .mdv-alert, figcaption")
-      .forEach((el) => el.setAttribute("dir", "auto"));
+    // Text direction for mixed Arabic / English content (majority of letters, not first letter).
+    const docDir = MDV.detectDir(article.textContent) || "ltr";
+    article.setAttribute("dir", docDir);
+    // Lists and tables get ONE direction for the whole block so columns / bullets stay consistent.
+    article.querySelectorAll("ul, ol, table, dl").forEach((el) => {
+      el.setAttribute("dir", MDV.detectDir(el.textContent) || docDir);
+    });
+    // Standalone text blocks decide for themselves; content inside list items / cells inherits.
+    article.querySelectorAll("p, h1, h2, h3, h4, h5, h6, blockquote, .mdv-alert, figcaption").forEach((el) => {
+      if (el.classList.contains("mdv-alert-title") || el.parentElement.closest("li, td, th, dd")) return;
+      const d = MDV.detectDir(el.textContent);
+      if (d) el.setAttribute("dir", d);
+    });
+    // Arabic alert titles
+    article.querySelectorAll(".mdv-alert[dir='rtl'] .mdv-alert-title").forEach((t) => {
+      const type = [...t.parentElement.classList].find((c) => c.startsWith("mdv-alert-") && c !== "mdv-alert-title");
+      const label = ALERT_LABELS_AR[type && type.slice(10)];
+      if (label) t.lastChild.textContent = label;
+    });
 
     // Links
     article.querySelectorAll("a[href]").forEach((a) => {

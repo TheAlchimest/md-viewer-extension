@@ -184,6 +184,9 @@ var MDV = window.MDV || (window.MDV = {});
       const { article, frontMatter } = MDV.render(state.source, settings);
       state.article = article;
       els.host.replaceChildren(article);
+      // Arabic documents: whole layout right-to-left (contents sidebar on the right).
+      $("#mdv-body").dir = article.getAttribute("dir") || "ltr";
+      $("#mdv-progress").dir = $("#mdv-body").dir; // progress fills from the right in Arabic docs
       renderFrontMatter(frontMatter);
       els.raw.textContent = state.source;
 
@@ -309,7 +312,7 @@ var MDV = window.MDV || (window.MDV = {});
       heads.forEach((h) => {
         const li = document.createElement("li");
         li.className = "lvl-" + (level(h) - min + 1);
-        li.dir = "auto";
+        li.dir = h.getAttribute("dir") || state.article.getAttribute("dir") || "auto";
         const a = document.createElement("a");
         a.href = "#" + h.id;
         a.dataset.id = h.id;
