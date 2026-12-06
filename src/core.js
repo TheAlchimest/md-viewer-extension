@@ -101,12 +101,13 @@ var MDV = window.MDV || (window.MDV = {});
   // Direction by majority: count RTL letters (Arabic, Hebrew, ...) vs other letters.
   const RTL_RE = /[֐-ࣿיִ-﷿ﹰ-﻿]/g;
   const LETTER_RE = /\p{L}/gu;
-  MDV.detectDir = function (text) {
+  // threshold = minimum share of RTL letters for the text to count as RTL (0.5 = majority).
+  MDV.detectDir = function (text, threshold = 0.5) {
     if (!text) return null;
     const rtl = (text.match(RTL_RE) || []).length;
     const all = (text.match(LETTER_RE) || []).length;
     if (!all) return null;
-    return rtl > all - rtl ? "rtl" : "ltr";
+    return rtl > 0 && rtl / all >= threshold ? "rtl" : "ltr";
   };
 
   function processAlerts(article) {
@@ -216,16 +217,23 @@ var MDV = window.MDV || (window.MDV = {});
     });
 
     // Text direction for mixed Arabic / English content (majority of letters, not first letter).
-    const docDir = MDV.detectDir(article.textContent) || "ltr";
+    // An Arabic document often contains many English terms, so 30% Arabic letters is enough.
+    const docDir = MDV.detectDir(article.textContent, 0.3) || "ltr";
     article.setAttribute("dir", docDir);
+    // In an Arabic document any block with Arabic in it is RTL; only pure-English blocks go LTR.
+    // In an English document a block needs an Arabic majority to become RTL.
+    const blockDir = (text) => MDV.detectDir(text, docDir === "rtl" ? 0.0001 : 0.5);
     // Lists and tables get ONE direction for the whole block so columns / bullets stay consistent.
     article.querySelectorAll("ul, ol, table, dl").forEach((el) => {
-      el.setAttribute("dir", MDV.detectDir(el.textContent) || docDir);
+      el.setAttribute("dir", blockDir(el.textContent) || docDir);
     });
     // Standalone text blocks decide for themselves; content inside list items / cells inherits.
     article.querySelectorAll("p, h1, h2, h3, h4, h5, h6, blockquote, .mdv-alert, figcaption").forEach((el) => {
       if (el.classList.contains("mdv-alert-title") || el.parentElement.closest("li, td, th, dd")) return;
-      const d = MDV.detectDir(el.textContent);
+      // Headings are structural: in an Arabic document they stay RTL even when written in English
+      // (e.g. "3.1 Product Owner"), so section titles line up with the rest of the page.
+      const isHeading = /^H[1-6]$/.test(el.tagName);
+      const d = isHeading && docDir === "rtl" ? "rtl" : blockDir(el.textContent);
       if (d) el.setAttribute("dir", d);
     });
     // Arabic alert titles
