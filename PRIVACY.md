@@ -16,4 +16,4 @@ You can remove all stored data at any time by uninstalling the extension.
 
 الإضافة لا تجمع أي بيانات شخصية ولا ترسلها لأي جهة. الملفات تُعرض محلياً في المتصفح فقط، والإعدادات وحالة المهام تُحفظ في تخزين Chrome على جهازك. لا يوجد تتبّع أو إعلانات أو تحليلات.
 
-Contact: YOUR-CONTACT-EMAIL
+Contact: thealchimest5@gmail.com
