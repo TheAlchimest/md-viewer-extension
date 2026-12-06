@@ -61,6 +61,16 @@
     flash();
   };
 
+  // Optional website access: a Chrome permission, not a stored setting.
+  const WEB = { origins: ["http://*/*", "https://*/*"] };
+  const webAuto = $("webAuto");
+  webAuto.checked = await chrome.permissions.contains(WEB);
+  webAuto.addEventListener("change", async () => {
+    const ok = webAuto.checked ? await chrome.permissions.request(WEB) : await chrome.permissions.remove(WEB);
+    if (!ok) webAuto.checked = !webAuto.checked;
+    else flash();
+  });
+
   mq.addEventListener("change", applyPreview);
   load();
 })();

@@ -1,10 +1,11 @@
 // Entry point for .md files opened directly in Chrome (file:// or http[s]://).
 (async () => {
-  if (window.top !== window) return;
+  if (window.top !== window || window.__mdvMounted) return;
   const ct = (document.contentType || "").toLowerCase();
   if (!ct.startsWith("text/plain") && !ct.includes("markdown")) return;
   const pre = document.querySelector("body > pre");
   if (!pre) return;
+  window.__mdvMounted = true;
 
   const base = location.href.split("#")[0];
   const fileName = decodeURIComponent(location.pathname.split("/").pop() || "document.md");

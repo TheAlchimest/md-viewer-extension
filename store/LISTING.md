@@ -28,7 +28,9 @@ FEATURES
 PRIVATE BY DESIGN
 Your files never leave your computer. No tracking, no analytics, no ads.
 
-TIP: to open local files, go to chrome://extensions → Markdown Viewer → Details → enable "Allow access to file URLs".
+HOW TO USE
+• Local files: go to chrome://extensions → Markdown Viewer → Details → enable "Allow access to file URLs", then open any .md file.
+• Files on the web: open the raw .md file and click "Render this page" in the toolbar popup, or turn on automatic rendering in Settings.
 
 —
 
@@ -46,8 +48,11 @@ Render Markdown (.md) files opened in the browser as formatted, readable HTML pa
 
 **Permission justifications:**
 - **storage:** Saves the user's display settings (theme, font, options) and the checked state of task-list checkboxes.
-- **Host permissions (file:// and http(s) URLs ending in .md / .markdown):** The extension's content script must run on Markdown files to render them. It only activates on pages Chrome serves as plain text.
-- **probe.js on file:///***: Used only for auto-reload of local files. The viewer loads the same file in a hidden frame, and this script sends the file's text back to the viewer page. It does nothing on any other page.
+- **activeTab:** When the user clicks "Render this page" in the toolbar popup, the extension renders the Markdown file open in the current tab. Access is granted only for that tab, only after that click.
+- **scripting:** Injects the bundled viewer into the current tab after the user clicks "Render this page", and registers the optional automatic rendering on websites if the user turns it on in Settings.
+- **Optional host permissions (http://*/*, https://*/*):** Not requested at install. Only requested if the user turns on "Render .md files on websites automatically" in Settings, so .md links open already rendered. The script only runs on URLs ending in .md, .markdown, .mdown or .mkd.
+- **Content script on file:// .md files:** Renders local Markdown files the user opens. Requires the user to enable "Allow access to file URLs".
+- **probe.js on file:///*:** Used only for auto-reload of local files. The viewer loads the same file in a hidden frame, and this script sends the file's text back to the viewer page. It does nothing on any other page.
 
 **Remote code:** No, I am not using remote code. (All libraries are bundled.)
 

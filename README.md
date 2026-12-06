@@ -21,7 +21,8 @@ A Chrome extension that renders `.md` files as clean, readable pages, with full 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and select this folder.
 3. For local files, open the extension's **Details** and enable **Allow access to file URLs**.
-4. Open any `.md` file in Chrome, or click the toolbar icon to open, drop or paste Markdown.
+4. Open any local `.md` file in Chrome, or click the toolbar icon to open, drop or paste Markdown.
+5. For `.md` files on websites (e.g. raw GitHub links), click **Render this page** in the toolbar popup, or turn on **Render .md files on websites automatically** in Settings (Chrome asks for website access only then).
 
 ## Keyboard shortcuts
 
@@ -32,6 +33,7 @@ Press `?` inside the viewer for the full list. Common ones: `/` search, `E` edit
 | Path | Purpose |
 |---|---|
 | `manifest.json` | Manifest V3 definition |
+| `background.js` | Renders the active tab on demand (activeTab) and registers optional auto-render on websites |
 | `content.js` | Entry point on `.md` pages; mounts the viewer and runs auto-reload |
 | `probe.js` | Reads the file in a hidden frame for auto-reload of `file://` pages |
 | `src/core.js` | Markdown → HTML rendering, front matter, alerts, direction detection |

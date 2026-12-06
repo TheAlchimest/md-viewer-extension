@@ -19,6 +19,21 @@
   document.getElementById("fix").onclick = () =>
     chrome.tabs.create({ url: "chrome://extensions/?id=" + chrome.runtime.id });
 
+  // Web pages: render the current tab on demand (activeTab grants access after this click).
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (tab && /^https?:/i.test(tab.url || "")) {
+    const row = document.getElementById("tabRow"), msg = document.getElementById("tabMsg");
+    row.hidden = false;
+    document.getElementById("renderTab").onclick = async () => {
+      const r = await chrome.runtime.sendMessage({ type: "mdv-render-tab", tabId: tab.id });
+      if (r === "ok" || r === "mounted") return window.close();
+      msg.hidden = false;
+      msg.textContent = r === "not-markdown"
+        ? "This page isn't a plain-text Markdown file. Open the raw .md file and try again."
+        : "Couldn't render this page.";
+    };
+  }
+
   const drop = document.getElementById("drop");
   // The file picker would close the popup, so opening is handled by the viewer page.
   drop.onclick = () => { viewer(""); window.close(); };
